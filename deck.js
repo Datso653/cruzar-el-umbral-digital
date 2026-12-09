@@ -13,6 +13,10 @@
   var current = 1;
   var counter = document.getElementById('navCounter');
   var prog = document.getElementById('progFill');
+  // idioma de la página (<html lang>): define el formato de los números y los textos del motor
+  var ES = (document.documentElement.lang || '').slice(0, 2) === 'es';
+  // botón EN | ES: su enlace se actualiza en cada slide para caer en la misma slide del otro idioma
+  var langBtn = document.querySelector('.lang-toggle');
 
   // ----- waffle: 100 cuadraditos, uno por cada 100 comercios -----
   Array.prototype.forEach.call(document.querySelectorAll('[data-waffle]'), function (w) {
@@ -50,7 +54,7 @@
         if (el._tok !== tok) return;
         if (t0 === null) t0 = ts;
         var q = Math.max(0, Math.min(1, (ts - t0 - 300) / 1100));
-        el.textContent = (to * (1 - Math.pow(1 - q, 3))).toLocaleString('en-US',
+        el.textContent = (to * (1 - Math.pow(1 - q, 3))).toLocaleString(ES ? 'es-AR' : 'en-US',
           { minimumFractionDigits: dec, maximumFractionDigits: dec });
         if (q < 1) requestAnimationFrame(step); else el.textContent = final;
       }
@@ -81,7 +85,7 @@
         doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false });
       // Esri gris claro (sin clave): CARTO empezó a pedir API key y salía con marca de agua.
       var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-      L.tileLayer(ESRI + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: 'Map © Esri', maxZoom: 16 }).addTo(mapa);
+      L.tileLayer(ESRI + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: ES ? 'Mapa © Esri' : 'Map © Esri', maxZoom: 16 }).addTo(mapa);
       L.tileLayer(ESRI + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(mapa);
       var maxN = Math.max.apply(null, window.MAPA.celdas.map(function (c) { return c[2]; }));
       var puntos = [];
@@ -106,8 +110,9 @@
   function pintarNotas() {
     if (panel.hidden) return;
     var n = document.getElementById('slide-' + current).querySelector('.notes');
-    panel.innerHTML = '<div class="np-k">Notes · slide ' + PREFIJO + current + ' (N to hide)</div>' +
-      (n ? n.innerHTML : '<i>No notes for this slide.</i>');
+    panel.innerHTML = '<div class="np-k">' + (ES ? 'Notas' : 'Notes') + ' · slide ' + PREFIJO + current +
+      (ES ? ' (N para ocultar)' : ' (N to hide)') + '</div>' +
+      (n ? n.innerHTML : (ES ? '<i>Sin notas para esta slide.</i>' : '<i>No notes for this slide.</i>'));
   }
   function alternarNotas() { panel.hidden = !panel.hidden; pintarNotas(); }
 
@@ -135,6 +140,7 @@
     if (next.querySelector('#mapa')) setTimeout(mostrarMapa, 80);
     pintarNotas();
     try { history.replaceState(null, '', '#' + current); } catch (e) {}
+    if (langBtn) langBtn.setAttribute('href', langBtn.getAttribute('href').split('#')[0] + '#' + current);
   }
 
   document.getElementById('prevBtn').addEventListener('click', function (e) { e.stopPropagation(); goTo(current - 1); });

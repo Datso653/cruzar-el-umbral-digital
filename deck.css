@@ -340,3 +340,31 @@ svg text { font-family: 'Space Grotesk', sans-serif; }
 /* --- foto de campo horizontal (entera: Gina y el comerciante, con su ok) --- */
 .photo--wide { padding: 12px 12px 44px; }
 .photo--wide img { height: 330px; }
+
+/* =========================================================================
+   IDIOMA Y QR (dic-2026)
+   ========================================================================= */
+
+/* --- botón EN | ES arriba a la derecha: lleva a la otra versión en la misma slide --- */
+.lang-toggle { position: absolute; top: 22px; right: 56px; z-index: 55; display: flex; overflow: hidden;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--white); text-decoration: none;
+  font: 700 13px 'Space Grotesk', sans-serif; letter-spacing: .08em; }
+.lang-toggle span { padding: 7px 14px; color: var(--ink); transition: background .2s ease; }
+.lang-toggle span.on { background: var(--ink); color: var(--lime); }
+.lang-toggle:hover span:not(.on) { background: var(--lime); }
+.deck.on-dark .lang-toggle { border-color: var(--lime); }
+.deck.on-dark .lang-toggle span.on { background: var(--lime); color: var(--ink); }
+
+/* --- cierre en dos columnas: agradecimientos + códigos QR --- */
+.bye-grid { flex: 1; display: grid; grid-template-columns: 1fr 290px; gap: 56px; align-items: center;
+  position: relative; z-index: 2; }
+.bye-grid .bye-sub { font-size: 24px; max-width: 900px; }
+.qr-col { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.qr-col .pill { align-self: center; font-size: 15px; }
+.qr-card { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--white);
+  border: 2.5px solid var(--ink); border-radius: 18px; padding: 14px 14px 12px; text-decoration: none; color: var(--ink);
+  box-shadow: 8px 8px 0 var(--lime); }
+.qr-card img { width: 186px; height: 186px; display: block; image-rendering: pixelated; }
+.qr-k { font-size: 17px; font-weight: 700; text-align: center; line-height: 1.2; margin-top: 4px; }
+.qr-url { font-size: 12px; color: var(--gray); text-align: center; word-break: break-all; }
+a.qr-card:hover { box-shadow: 8px 8px 0 var(--mint); }

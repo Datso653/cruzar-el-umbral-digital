@@ -1,11 +1,14 @@
 # ¿Tener crédito alcanza para cruzar el umbral digital?
 
-Presentación final (en inglés) del **Equipo Green Thunder** para el **MIT LIFT Lab Research Fest** (5 de noviembre de 2026).
+Presentación final (en inglés y en español) del **Equipo Green Thunder** para el **MIT LIFT Lab Research Fest** (5 de noviembre de 2026).
 
 **Crédito, educación y ciclo de vida en la adopción tecnológica de nano-comercios del AMBA**
 
 - 👉 **Presentación:** https://datso653.github.io/cruzar-el-umbral-digital/
 - 📎 **Material de respaldo / Backup** (mapa, panel, preguntas difíciles, decisiones metodológicas): https://datso653.github.io/cruzar-el-umbral-digital/backup.html
+- 🇦🇷 **En español:** https://datso653.github.io/cruzar-el-umbral-digital/es.html · respaldo: https://datso653.github.io/cruzar-el-umbral-digital/respaldo.html
+
+El botón **EN | ES** (arriba a la derecha) cambia de idioma sin perder la slide. La slide de cierre trae dos códigos QR: esta presentación y nuestra primera web del proyecto MIT (https://mit-proyect.vercel.app/). Los QR se regeneran con `qr_codigos.py` (en `MIT-PROYECT-H2/presentacion/expo_final_nov/`).
 
 Se navega con las flechas del teclado, haciendo clic o deslizando en el celular.
 La tecla **N** muestra las notas del orador (guion de unos 3 minutos para el ensayo); conviene tenerla apagada al proyectar.
